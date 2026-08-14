@@ -1,0 +1,43 @@
+{
+  "name": "dsh-vision-tool",
+  "version": "0.1.0",
+  "description": "Image routing for text-only models in DeepSeek Harness: a global analyze_image tool (Kimi vision) plus automatic rewriting of pasted images into attachment references when the active model cannot see images.",
+  "type": "module",
+  "main": "./vision-tool.mjs",
+  "exports": {
+    ".": "./vision-tool.mjs",
+    "./prompt": "./vision-prompt.mjs"
+  },
+  "files": [
+    "vision-tool.mjs",
+    "vision-prompt.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "pack": "pnpm pack"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "bundle",
+    "vision",
+    "image",
+    "kimi",
+    "multimodal"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-credentials": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-host-apiproxy": "^0.1.0-rc.6"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

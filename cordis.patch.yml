@@ -1,0 +1,33 @@
+# dsh-vision-tool bundle layer.
+# Applied when a profile lists this bundle:
+#   dsh plugin --profile <name> add dsh-vision-tool
+#
+# The layer inserts two plugin rows:
+#   - vision-tool   registers the global analyze_image tool: it reads a local file
+#                   (path) or a pasted attachment (attachment reference JSON) and
+#                   forwards it to a vision model for a text answer.
+#   - vision-prompt shadows POST /api/session.prompt: when the active session model
+#                   does not support image input, pasted images are persisted as
+#                   attachments and rewritten into text prompts carrying the full
+#                   attachment reference JSON; everything else is forwarded
+#                   unchanged (with the official /api trust fence reimplemented).
+#
+# Users may override any key below from their own profile cordis.patch.yml
+# (a patch replaces a row's whole config, so restate every key you keep).
+- insert:
+    - id: vision-tool
+      name: dsh-vision-tool
+      config:
+        # Vision model endpoint (OpenAI-compatible chat/completions).
+        baseURL: https://api.kimi.com/coding/v1
+        model: kimi-for-coding
+        # Credential reference resolved via $DSH_HOME/.credentials.yaml or env.
+        # Get the key from the Kimi Code subscription page (sk-kimi- prefix).
+        apiKeyEnv: KIMI_CODE_API_KEY
+        # Maximum image size accepted from a local path, in bytes.
+        maxImageBytes: 20971520
+        # Tool timeout, in milliseconds.
+        timeoutMs: 120000
+
+    - id: vision-prompt
+      name: dsh-vision-tool/prompt
